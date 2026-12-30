@@ -1,0 +1,62 @@
+{
+  "generator": "fixture-generator/1.0",
+  "schema_version": "medlattice-lab/1.0",
+  "rule_version": "dq-rules/1.0",
+  "synthetic": true,
+  "disclaimer": "All records are generated deterministically from seeded random draws. They contain no real person, patient or epidemiological information.",
+  "files": [
+    {
+      "path": "csv/fixture_clean.csv",
+      "rows": 100,
+      "patients": 20,
+      "seeded_defects": 0,
+      "sha256": "1da4607cece05166a3159404badf0fecb6bd901bb77ad985db9d007517706a9d"
+    },
+    {
+      "path": "csv/fixture_seeded_defects.csv",
+      "rows": 44,
+      "seeded_defects": 16,
+      "sha256": "cc90d09c92b518660ad4a957ef67d1d844c13df2c195720492888bafb0eac0ae"
+    },
+    {
+      "path": "csv/fixture_held_out.csv",
+      "rows": 46,
+      "seeded_defects": 17,
+      "sha256": "b522166f8c8e9ad6f54b1f32a0cdb1b6266124372ea6e1fefdfb00a5d1236c5e"
+    },
+    {
+      "path": "csv/fixture_large.csv",
+      "rows": 10000,
+      "patients": 500,
+      "seeded_defects": 0,
+      "sha256": "e1051101f39c1665f5084dfadbd30c67397fd9aa362484765bd23b967963d057"
+    },
+    {
+      "path": "json/fixture_report.json",
+      "rows": 8,
+      "seeded_defects": 0,
+      "sha256": "b89a7007e603dbfa89243c68adc3fa8bfba6d1946060479ad32a77a3765a563b"
+    },
+    {
+      "path": "csv/fixture_bad_schema.csv",
+      "rows": 1,
+      "seeded_defects": 0,
+      "purpose": "preflight failure",
+      "sha256": "83f9365c5839713141d44c02e0aa01a43329726547c06d9847359a0242f9ce90"
+    },
+    {
+      "path": "csv/fixture_empty.csv",
+      "rows": 0,
+      "seeded_defects": 0,
+      "purpose": "zero-row boundary",
+      "sha256": "8bfa61ac05fa623e2b0ac1f5c012a8c6f547dde6b79a188b9e10e53417659c33"
+    },
+    {
+      "path": "csv/fixture_injection.csv",
+      "rows": 4,
+      "seeded_defects": 4,
+      "purpose": "security test input",
+      "sha256": "9ca16e8129733a2a9b6c52c7e0b668b30869765827b4c1b77a4c97de97c484fb"
+    }
+  ]
+}

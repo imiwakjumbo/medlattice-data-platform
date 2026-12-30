@@ -1,0 +1,111 @@
+{
+  "fixture": "csv/fixture_seeded_defects.csv",
+  "schema_version": "medlattice-lab/1.0",
+  "rule_version": "dq-rules/1.0",
+  "note": "Expected findings by 1-based data row number. Independent of the validation engine.",
+  "dataset_findings": [
+    {
+      "rule": "DQ-009",
+      "severity": "info",
+      "field_path": "header.fhir_resource_id"
+    }
+  ],
+  "expected_findings": [
+    {
+      "row": 2,
+      "rule": "DQ-001",
+      "severity": "error",
+      "field": "synthetic_patient_key"
+    },
+    {
+      "row": 4,
+      "rule": "DQ-003",
+      "severity": "error",
+      "field": "observed_at"
+    },
+    {
+      "row": 6,
+      "rule": "DQ-005",
+      "severity": "error",
+      "field": "unit"
+    },
+    {
+      "row": 10,
+      "rule": "DQ-007",
+      "severity": "error",
+      "field": "__row__"
+    },
+    {
+      "row": 14,
+      "rule": "DQ-002",
+      "severity": "warning",
+      "field": "observation_id"
+    },
+    {
+      "row": 16,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 18,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 20,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 24,
+      "rule": "DQ-008",
+      "severity": "error",
+      "field": "recorded_at"
+    },
+    {
+      "row": 28,
+      "rule": "DQ-006",
+      "severity": "error",
+      "field": "report_effective_date"
+    },
+    {
+      "row": 30,
+      "rule": "DQ-008",
+      "severity": "error",
+      "field": "report_effective_date"
+    },
+    {
+      "row": 32,
+      "rule": "DQ-010",
+      "severity": "error",
+      "field": "synthetic_patient_key"
+    },
+    {
+      "row": 34,
+      "rule": "DQ-005",
+      "severity": "error",
+      "field": "test_code"
+    },
+    {
+      "row": 36,
+      "rule": "DQ-003",
+      "severity": "info",
+      "field": "observed_at"
+    },
+    {
+      "row": 38,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "data_absent_reason"
+    },
+    {
+      "row": 40,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    }
+  ]
+}

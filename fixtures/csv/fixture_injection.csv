@@ -1,0 +1,5 @@
+synthetic_patient_key,observation_id,test_code,value,unit,observed_at,recorded_at,result_status,data_absent_reason,report_id,report_effective_date,=1+1
+SYN-P001,OBS-001-0001,WBC,4438.15,/uL,2026-01-06T08:00:00Z,2026-01-06T10:50:00Z,"=HYPERLINK(""http://example.invalid"",""x"")",,,,
+SYN-P001,OBS-001-0002,CREA,83.71,umol/L,2026-01-06T08:37:00Z,2026-01-06T11:25:00Z,"=HYPERLINK(""http://example.invalid"",""x"")",,,,
+SYN-P002,OBS-002-0001,WBC,8.36,10^9/L,2026-01-07T08:00:00Z,2026-01-07T08:52:00Z,"=HYPERLINK(""http://example.invalid"",""x"")",,,,
+SYN-P002,OBS-002-0002,HGB,13.7,g/dL,2026-01-07T08:37:00Z,2026-01-07T09:15:00Z,"=HYPERLINK(""http://example.invalid"",""x"")",,,,

@@ -1,0 +1,111 @@
+{
+  "fixture": "csv/fixture_held_out.csv",
+  "schema_version": "medlattice-lab/1.0",
+  "rule_version": "dq-rules/1.0",
+  "note": "Expected findings by 1-based data row number. Independent of the validation engine.",
+  "dataset_findings": [],
+  "expected_findings": [
+    {
+      "row": 2,
+      "rule": "DQ-001",
+      "severity": "error",
+      "field": "synthetic_patient_key"
+    },
+    {
+      "row": 4,
+      "rule": "DQ-005",
+      "severity": "error",
+      "field": "unit"
+    },
+    {
+      "row": 8,
+      "rule": "DQ-007",
+      "severity": "error",
+      "field": "__row__"
+    },
+    {
+      "row": 10,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 12,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 14,
+      "rule": "DQ-010",
+      "severity": "error",
+      "field": "synthetic_patient_key"
+    },
+    {
+      "row": 16,
+      "rule": "DQ-003",
+      "severity": "info",
+      "field": "observed_at"
+    },
+    {
+      "row": 20,
+      "rule": "DQ-008",
+      "severity": "error",
+      "field": "recorded_at"
+    },
+    {
+      "row": 24,
+      "rule": "DQ-006",
+      "severity": "error",
+      "field": "report_effective_date"
+    },
+    {
+      "row": 26,
+      "rule": "DQ-003",
+      "severity": "error",
+      "field": "observed_at"
+    },
+    {
+      "row": 28,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "data_absent_reason"
+    },
+    {
+      "row": 30,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    },
+    {
+      "row": 32,
+      "rule": "DQ-005",
+      "severity": "error",
+      "field": "test_code"
+    },
+    {
+      "row": 36,
+      "rule": "DQ-002",
+      "severity": "warning",
+      "field": "observation_id"
+    },
+    {
+      "row": 38,
+      "rule": "DQ-003",
+      "severity": "info",
+      "field": "observed_at"
+    },
+    {
+      "row": 40,
+      "rule": "DQ-010",
+      "severity": "error",
+      "field": "synthetic_patient_key"
+    },
+    {
+      "row": 42,
+      "rule": "DQ-004",
+      "severity": "error",
+      "field": "value"
+    }
+  ]
+}

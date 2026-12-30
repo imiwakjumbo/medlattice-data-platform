@@ -1,0 +1,109 @@
+{
+  "schema_version": "medlattice-lab/1.0",
+  "source": {
+    "label": "Synthetic diagnostic report grouping",
+    "namespace": "fixture-report"
+  },
+  "patients": [
+    {
+      "synthetic_patient_key": "SYN-P901",
+      "display_name": "Synthetic Person 901",
+      "gender": "female"
+    },
+    {
+      "synthetic_patient_key": "SYN-P902",
+      "display_name": "Synthetic Person 902",
+      "gender": "male"
+    }
+  ],
+  "observations": [
+    {
+      "synthetic_patient_key": "SYN-P901",
+      "observation_id": "OBS-901-0001",
+      "test_code": "WBC",
+      "value": "6946.65",
+      "unit": "/uL",
+      "observed_at": "2026-02-11T21:00:00Z",
+      "recorded_at": "2026-02-11T21:58:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    },
+    {
+      "synthetic_patient_key": "SYN-P901",
+      "observation_id": "OBS-901-0002",
+      "test_code": "GLU",
+      "value": "111",
+      "unit": "mg/dL",
+      "observed_at": "2026-02-11T21:15:00Z",
+      "recorded_at": "2026-02-11T23:34:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    },
+    {
+      "synthetic_patient_key": "SYN-P901",
+      "observation_id": "OBS-901-0003",
+      "test_code": "WBC",
+      "value": "7.91",
+      "unit": "10^9/L",
+      "observed_at": "2026-02-11T21:30:00Z",
+      "recorded_at": "2026-02-12T00:38:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    },
+    {
+      "synthetic_patient_key": "SYN-P902",
+      "observation_id": "OBS-902-0001",
+      "test_code": "HGB",
+      "value": "141.7",
+      "unit": "g/L",
+      "observed_at": "2026-02-11T22:00:00Z",
+      "recorded_at": "2026-02-12T00:15:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    },
+    {
+      "synthetic_patient_key": "SYN-P902",
+      "observation_id": "OBS-902-0002",
+      "test_code": "CREA",
+      "value": "1.04",
+      "unit": "mg/dL",
+      "observed_at": "2026-02-11T22:15:00Z",
+      "recorded_at": "2026-02-11T23:44:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    },
+    {
+      "synthetic_patient_key": "SYN-P902",
+      "observation_id": "OBS-902-0003",
+      "test_code": "WBC",
+      "value": "8938.80",
+      "unit": "/uL",
+      "observed_at": "2026-02-11T22:30:00Z",
+      "recorded_at": "2026-02-12T01:40:00Z",
+      "result_status": "final",
+      "data_absent_reason": ""
+    }
+  ],
+  "reports": [
+    {
+      "report_id": "RPT-901-A",
+      "synthetic_patient_key": "SYN-P901",
+      "report_effective_date": "2026-01-06T08:00:00Z",
+      "observation_ids": [
+        "OBS-901-0001",
+        "OBS-901-0002",
+        "OBS-901-0003"
+      ]
+    },
+    {
+      "report_id": "RPT-902-A",
+      "synthetic_patient_key": "SYN-P902",
+      "report_effective_date": "2026-01-06T08:00:00Z",
+      "observation_ids": [
+        "OBS-902-0001",
+        "OBS-902-0002",
+        "OBS-902-0003"
+      ]
+    }
+  ]
+}
