@@ -1,0 +1,4 @@
+-r requirements.txt
+# Test-only companions (ADR-002).
+pytest==9.0.2
+httpx==0.28.1

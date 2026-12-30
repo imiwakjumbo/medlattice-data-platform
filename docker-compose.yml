@@ -1,0 +1,50 @@
+# MedLattice™ local stack: web (Next.js), api (FastAPI), postgres.
+# Copy .env.example to .env and run:  python3 scripts/gen_env.py   then   docker compose up --build
+name: medlattice
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medlattice}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-medlattice}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medlattice} -d ${POSTGRES_DB:-medlattice}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [medlattice]
+
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medlattice}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-medlattice}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks: [medlattice]
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    networks: [medlattice]
+
+volumes:
+  pgdata:
+
+networks:
+  medlattice:

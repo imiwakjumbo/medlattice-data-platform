@@ -9,7 +9,7 @@ named in it be proposed and approved before use. The following were proposed and
 
 | Package | Purpose | Why approved tools are insufficient |
 |---|---|---|
-| `psycopg[binary]` (3.x) | PostgreSQL driver for the Python API | Python's standard library has no PostgreSQL driver; FastAPI and Pydantic do not ship one |
+| `psycopg[binary,pool]` (3.x) | PostgreSQL driver for the API, with its libpq binary wheel and the official `psycopg_pool` connection pool | Python's standard library has no PostgreSQL driver; FastAPI and Pydantic do not ship one |
 | `uvicorn` | ASGI server hosting FastAPI | FastAPI is an application library, not a server |
 | `python-multipart` | Multipart/form-data parsing for `UploadFile` endpoints | FastAPI requires it for file uploads; required by FR-01 |
 | `httpx` | HTTP client behind Starlette's `TestClient` | The documented FastAPI testing approach depends on it |
