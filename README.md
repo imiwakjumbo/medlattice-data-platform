@@ -177,5 +177,5 @@ test evidence in this repository was produced by executing the documented comman
 
 ## License
 
-No license is assigned while the repository is private (ADR-013). Third-party components remain under their own
-licenses.
+No license has been assigned yet (ADR-013), so the default "all rights reserved" applies until the owner chooses one.
+Third-party components remain under their own licenses.

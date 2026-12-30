@@ -77,3 +77,5 @@ No entry implies independent human review; all commits were authored by the impl
 - CI run #2 on `f069326`: API, web and end-to-end jobs succeeded on GitHub-hosted runners.
 - CI run #3 (`9a396d7`) failed on a flaky assertion in the audit test (substring match against a
   timestamp); replaced with a metadata key allow-list.
+- Repository visibility changed from private to public at the owner's explicit request, after a
+  full-history scan (no token patterns, no `.env`, no build artefacts, no third-party names).

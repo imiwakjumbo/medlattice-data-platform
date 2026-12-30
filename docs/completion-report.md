@@ -12,7 +12,7 @@ No claim below relies on intention; each verified item cites a command, test or 
 | Item | Value |
 |---|---|
 | URL | https://github.com/imiwakjumbo/medlattice-data-platform |
-| Visibility | **private** (unchanged since creation; public release not authorised) |
+| Visibility | **public** since 2026-12-30 (created private; the owner then requested public visibility and a full-history release scan was run first) |
 | Default branch | `main` |
 | Owner verification | token `GET /user` → `imiwakjumbo` (checked at preflight and again immediately before creation) |
 | Topics | healthcare, health-data, fhir, fastapi, postgresql, data-quality, interoperability, clinical-analytics, synthetic-data |
@@ -180,4 +180,4 @@ The token was pasted into the implementation prompt, so it must be treated as ex
 | All 26 mandatory functional requirements have passing acceptance tests | Manual accessibility review, additional browsers |
 | Oracle: 0 false negatives, 0 false positives on seeded and held-out fixtures | Independent human code review |
 | Performance gate met (11.6 s mean for 10 000 rows on the documented VM) | Behaviour under production load / TLS / multi-process deployment |
-| Repository private, CI green on `e4c9b29` (run #4), no secrets or real data committed | Public release (not authorised) |
+| Repository public (owner-approved), CI green on `e4c9b29` (run #4), no secrets or real data committed | License choice and trademark clearance (owner decisions) |
