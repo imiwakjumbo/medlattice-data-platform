@@ -1,66 +1,65 @@
 # Traceability matrix
 
-Status values: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`, `N/A (deferred)`.
-Every `PASS` cites a test ID that exists in the repository test suites; results are produced by running the
-commands in [testing.md](testing.md). Evidence records with observed outcomes live in `docs/evidence/`.
+Status values: `PASS` (test executed and passed on 2026-12-30, see [evidence/test-results.md](evidence/test-results.md)),
+`NOT RUN`, `N/A (deferred)`, `N/A (prohibited)`.
 
 ## Functional requirements
 
-| Requirement | Test IDs | Status | Notes |
-|---|---|---|---|
-| FR-01 Import CSV/JSON | A-EP-04, A-EP-05, S-FMT-01 | _pending_ | |
-| FR-02 Run identity and transitions | I-DB-03, A-EP-06, A-EP-09 | _pending_ | |
-| FR-03 Header/type/format validation | U-PRE-01, A-EP-05b | _pending_ | |
-| FR-04 Raw record and source hash | I-DB-01, A-EP-06 | _pending_ | |
-| FR-05 Reconciled counts | U-ENG-05, A-EP-16 | _pending_ | |
-| FR-06 Background processing | — | N/A (deferred) | Later gate |
-| FR-07 Missing/type/date defects | U-DQ-001, U-DQ-003, U-DQ-004, I-ORACLE | _pending_ | |
-| FR-08 Exact dedupe / repeats retained | U-DQ-007, U-DQ-002 | _pending_ | |
-| FR-09 Reference integrity | U-DQ-006, I-PUB-02 | _pending_ | |
-| FR-10 Temporal and unit validation | U-DQ-005, U-DQ-008 | _pending_ | |
-| FR-11 Finding schema | U-ENG-03, A-EP-07 | _pending_ | |
-| FR-12 Authorized review | A-EP-08, A-AUTHZ-03, I-DB-05 | _pending_ | |
-| FR-13 Rule-version comparison | — | N/A (deferred) | |
-| FR-14 Stable normalization | I-PUB-01, I-DET-01 | _pending_ | |
-| FR-15 FHIR R4 mapping | U-FHIR-01..03, I-FHIR-01 | _pending_ | |
-| FR-16 FHIR structure/reference validation | U-FHIR-04, I-FHIR-02 | _pending_ | |
-| FR-17 Authenticated FHIR reads | A-EP-11..13, A-AUTHZ-05 | _pending_ | |
-| FR-18 Deterministic export | I-DET-02, A-EP-14 | _pending_ | |
-| FR-19 External FHIR server / SMART | — | N/A (deferred) | |
-| FR-20 Quality metrics | U-AN-01..03, A-EP-15, E-05 | _pending_ | |
-| FR-21 Count denominators | A-EP-15, E-01 | _pending_ | |
-| FR-22 Filters | A-EP-07b, S-INJ-01 | _pending_ | |
-| FR-23 Quality report download | A-EP-17, S-CSV-01 | _pending_ | |
-| FR-24 Historical trends | — | N/A (deferred) | |
-| FR-25 Predictive insights | — | N/A (prohibited) | |
-| FR-26 Authentication + roles | A-AUTHZ-01..08 | _pending_ | |
-| FR-27 Audit trail | I-DB-04, A-EP-18, S-AUD-01 | _pending_ | |
-| FR-28 Error envelopes | A-EP-19, S-LEAK-01 | _pending_ | |
-| FR-29 Deterministic reruns | I-DET-01 | _pending_ | |
-| FR-30 Sanitized status/errors | A-EP-06, S-LEAK-01, S-LOG-01 | _pending_ | |
-| FR-31 Idempotent reimport | A-EP-10, I-DB-02 | _pending_ | |
+| Requirement | Test IDs | Status |
+|---|---|---|
+| FR-01 Import CSV/JSON | `test_clean_csv_import_is_ready_to_publish`, `test_json_report_import`, `test_file_level_rejections` | PASS |
+| FR-02 Run identity and transitions | `test_import_fingerprint_is_unique`, `test_publish_transition_rules`, `test_lifecycle_is_audited_with_correlation_ids` | PASS |
+| FR-03 Header/type/format validation | `test_bad_schema_records_failed_run_with_field_paths`, `test_preflight_*` (unit), E-KB-03 | PASS |
+| FR-04 Raw record and source hash | `test_raw_bytes_are_preserved_byte_for_byte` | PASS |
+| FR-05 Reconciled counts | `test_seeded_counts_reconcile`, `test_run_totals_must_conserve_raw_count` (DB CHECK) | PASS |
+| FR-06 Background processing | — | N/A (deferred) |
+| FR-07 Missing/type/date defects | `test_oracle_score` (seeded and held-out), `test_dq00*` | PASS |
+| FR-08 Exact dedupe / repeats retained | `test_dq007_exact_duplicate_suppresses_later_row_only`, `test_repeat_observation_with_new_timestamp_is_not_a_duplicate` | PASS |
+| FR-09 Reference integrity | `test_dq006_report_group_must_agree_on_date_and_patient`, `test_dq006_json_report_reference_integrity`, `test_no_invalid_record_is_published` | PASS |
+| FR-10 Temporal and unit validation | `test_dq005_alternate_units_accepted_without_conversion`, `test_dq008_*` | PASS |
+| FR-11 Finding schema | `test_every_finding_is_schema_valid_and_explainable`, `test_findings_filters_sorting_and_pagination` | PASS |
+| FR-12 Authorized review | `test_decision_requires_reason_version_and_reviewable_record`, `test_role_rules_for_decisions`, `test_review_decisions_are_append_only_and_unique` | PASS |
+| FR-13 Rule-version comparison | — | N/A (deferred) |
+| FR-14 Stable normalization | `test_identical_input_yields_identical_output_hash`, `test_normalized_preview_keeps_unit_without_conversion` | PASS |
+| FR-15 FHIR R4 mapping | `test_fhir_resource_reads_with_provenance`, `test_publish_clean_fixture_creates_deterministic_snapshot` | PASS |
+| FR-16 FHIR structure/reference validation | `test_bundle_is_paged_and_validates`, `test_s_fhir_01_orphan_reference_blocks_export` | PASS |
+| FR-17 Authenticated FHIR reads | `test_fhir_access_rules`, `test_s_authz_02_export_requires_session` | PASS |
+| FR-18 Deterministic export | `test_canonical_export_hash_matches_snapshot` | PASS |
+| FR-19 External FHIR server / SMART | — | N/A (deferred) |
+| FR-20 Quality metrics | `test_metrics_reconcile_with_totals`, E-01 (analytics screen) | PASS |
+| FR-21 Count denominators | `test_metrics_reconcile_with_totals`, `test_overview_totals_reconcile`, E-01 | PASS |
+| FR-22 Filters | `test_findings_filters_sorting_and_pagination`, `test_run_list_filters`, `test_s_inj_01_*` | PASS |
+| FR-23 Quality report download | `test_quality_report_json_and_csv`, `test_csv_export_neutralises_spreadsheet_formulas` | PASS |
+| FR-24 Historical trends | — | N/A (deferred) |
+| FR-25 Predictive insights | — | N/A (prohibited) |
+| FR-26 Authentication + roles | `tests/api/test_auth.py` (12 tests), `test_role_rules_for_decisions`, E-05, E-06 | PASS |
+| FR-27 Audit trail | `test_audit_events_are_append_only`, `test_lifecycle_is_audited_with_correlation_ids`, `test_audit_access_rules` | PASS |
+| FR-28 Error envelopes | `test_error_envelope_shape_and_request_id`, `test_s_leak_01_internal_errors_are_sanitized` | PASS |
+| FR-29 Deterministic reruns | `test_identical_input_yields_identical_output_hash` | PASS |
+| FR-30 Sanitized status/errors | `test_s_leak_01_*`, `test_s_log_01_poisoned_values_never_reach_logs`, `test_bad_schema_records_failed_run_with_field_paths` | PASS |
+| FR-31 Idempotent reimport | `test_idempotent_reimport_returns_existing_run`, `test_import_fingerprint_is_unique`, E-02 | PASS |
 
 ## Non-functional requirements
 
-| Requirement | Test IDs | Status | Notes |
-|---|---|---|---|
-| NFR-01 Reproducibility | I-DET-01, I-DET-02 | _pending_ | |
-| NFR-02 Data integrity | I-PUB-02, I-ORACLE | _pending_ | |
-| NFR-03 Traceability | I-PUB-03 | _pending_ | |
-| NFR-04 Security | S-* suite | _pending_ | |
-| NFR-05 Maintainability | unit suite coverage of pure rules | _pending_ | |
-| NFR-06 Interoperability | U-FHIR-04, I-FHIR-02 | _pending_ | |
-| NFR-07 Accessibility | E-KB-01..03 | _pending_ | |
-| NFR-08 Reliability | I-PUB-04, S-RACE-01 | _pending_ | |
-| NFR-09 Observability | S-LOG-01, A-EP-18 | _pending_ | |
-| NFR-10 Portability | Docker Compose verification | NOT RUN | No Docker daemon in sandbox — see ADR-012 |
+| Requirement | Test IDs | Status |
+|---|---|---|
+| NFR-01 Reproducibility | `test_identical_input_yields_identical_output_hash`, fixture regeneration check (byte-identical), documented commands | PASS |
+| NFR-02 Data integrity | `test_no_invalid_record_is_published`, oracle score (0 false negatives), schema constraint tests | PASS |
+| NFR-03 Traceability | `test_publish_clean_fixture_creates_deterministic_snapshot` (every FHIR resource links to a source record) | PASS |
+| NFR-04 Security | `tests/security/test_negatives.py` (13 tests) + authorization negatives in `tests/api` | PASS |
+| NFR-05 Maintainability | 55 unit tests over pure rules/engine; module boundaries in `docs/architecture.md` | PASS |
+| NFR-06 Interoperability | `test_bundle_is_paged_and_validates`, bounded validator tests | PASS |
+| NFR-07 Accessibility | E-KB-01, E-KB-02, E-KB-03 | PASS (keyboard/semantic; no manual screen-reader review) |
+| NFR-08 Reliability | `test_publication_rolls_back_completely_on_failure`, `test_concurrent_publication_creates_exactly_one_snapshot` | PASS |
+| NFR-09 Observability | `test_s_log_01_*`, `test_lifecycle_is_audited_with_correlation_ids` | PASS |
+| NFR-10 Portability | Docker Compose verification | NOT RUN (no Docker daemon in sandbox — ADR-012); rootless PostgreSQL path verified |
 
 ## Bounded targets
 
-| Target | Measurement | Status |
+| Target | Measurement | Result |
 |---|---|---|
-| 100 % detection of seeded blocking defects (held-out fixture) | I-ORACLE (rule-by-rule manifest) | _pending_ |
-| 0 unauthorized successes in defined negative tests | S-AUTHZ suite | _pending_ |
-| 100 % of supported fixture resources pass subset checks | I-FHIR-02 | _pending_ |
-| 100 % mandatory tests pass on release commit | CI run on final commit | _pending_ |
-| 10 000 rows within 60 s, ≥ 3 repeats | PERF-10K | _pending_ |
+| 100 % detection of seeded blocking defects (held-out fixture) | oracle score | 17/17 expected findings detected, 0 false positives |
+| 0 unauthorized successes in defined negative tests | security + API suites | 0 |
+| 100 % of supported fixture resources pass subset checks | `validate_bundle` on every published bundle | PASS |
+| 100 % mandatory tests pass on release commit | local run | 129 pytest, 5 Jest, 7 Playwright passed; GitHub Actions status reported in the completion report |
+| 10 000 rows within 60 s, ≥ 3 repeats | PERF-10K | 11.60 s mean, 11.86 s max over 3 repeats |

@@ -5,17 +5,17 @@
   "repeats": 3,
   "gate_seconds": 60.0,
   "durations_seconds": [
-    11.193,
-    11.741,
-    11.857
+    11.133,
+    11.537,
+    12.003
   ],
-  "mean_seconds": 11.597,
-  "max_seconds": 11.857,
-  "min_seconds": 11.193,
-  "median_seconds": 11.741,
-  "p95_seconds": 11.857,
-  "rows_per_second_mean": 862.3,
-  "database_bytes_after": 44766899,
+  "mean_seconds": 11.558,
+  "max_seconds": 12.003,
+  "min_seconds": 11.133,
+  "median_seconds": 11.537,
+  "p95_seconds": 12.003,
+  "rows_per_second_mean": 865.2,
+  "database_bytes_after": 44376591,
   "environment": {
     "python": "3.12.16",
     "platform": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
@@ -26,8 +26,8 @@
   },
   "passed": true,
   "run_ids": [
-    "218a32b1-d3df-4511-9a99-d71e533524c5",
-    "a4169f6b-129a-4139-8100-9fbf4fcca20b",
-    "512dbf67-47b7-4a0c-a303-3fc58f216a59"
+    "00e4154c-b333-4492-abd3-afd04ed5953c",
+    "55cf2da5-3385-4e45-8dc7-5ebef0e1531b",
+    "99c0c518-a235-4804-9949-74719d4d1066"
   ]
 }
