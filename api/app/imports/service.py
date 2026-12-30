@@ -459,3 +459,18 @@ def latest_published_snapshot(conn: psycopg.Connection) -> dict | None:
 def list_snapshots(conn: psycopg.Connection, limit: int = 50) -> list[dict]:
     rows = conn.execute("SELECT id FROM published_snapshot ORDER BY version DESC LIMIT %s", (limit,)).fetchall()
     return [load_snapshot(conn, str(r["id"])) for r in rows]
+
+
+def list_findings_by_ids(conn: psycopg.Connection, ids: list[str]) -> list[dict]:
+    rows = conn.execute(
+        """
+        SELECT f.*, rr.row_number, rr.record_type, rr.disposition, rr.review_version, rr.payload, rr.normalized,
+               (SELECT json_build_object('decision', d.decision::text, 'reason', d.reason, 'decided_at', d.decided_at,
+                                          'actor', u.display_name)
+                  FROM review_decision d JOIN app_user u ON u.id = d.actor_id WHERE d.raw_record_id = rr.id) AS decision
+        FROM validation_finding f LEFT JOIN raw_record rr ON rr.id = f.raw_record_id
+        WHERE f.id = ANY(%s)
+        """,
+        (ids,),
+    ).fetchall()
+    return [_finding_dict(r) for r in rows]

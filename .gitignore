@@ -34,3 +34,7 @@ e2e/.auth/
 .DS_Store
 .idea/
 .vscode/
+
+# Playwright artefacts
+web/test-results/
+web/playwright-report/

@@ -149,6 +149,8 @@ def create_app() -> FastAPI:
                 raise
             continue
         app.include_router(routes.router, prefix="/api/v1")
+        if module == "imports":
+            app.include_router(routes.finding_router, prefix="/api/v1")
 
     return app
 

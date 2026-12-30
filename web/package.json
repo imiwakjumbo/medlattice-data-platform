@@ -1,0 +1,35 @@
+{
+  "name": "medlattice-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MedLattice™ dashboard — synthetic healthcare data quality, analytics and bounded FHIR R4 interoperability.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.9.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jest": "30.5.2",
+    "postcss": "^8.5.0",
+    "tailwindcss": "4.3.5",
+    "ts-jest": "29.4.16",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* MedLattice™ design tokens (docs/decisions/ADR-011-design-tokens.md) */
+@theme {
+  --color-canvas: #f6fafc;
+  --color-surface: #ffffff;
+  --color-brand: #0757b7;
+  --color-brand-dark: #064a9c;
+  --color-brand-soft: #e8f1fb;
+  --color-accent: #00a8a0;
+  --color-accent-soft: #e3f6f5;
+  --color-ink: #123044;
+  --color-muted: #5b6b7c;
+  --color-border: #d8e1eb;
+  --color-success: #18794e;
+  --color-success-soft: #e6f4ee;
+  --color-warning: #9a6700;
+  --color-warning-soft: #fff6dc;
+  --color-error: #b42318;
+  --color-error-soft: #fdecea;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Visible focus for keyboard users on every interactive element */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1 {
+  @apply text-2xl font-semibold tracking-tight;
+}
+h2 {
+  @apply text-xl font-semibold tracking-tight;
+}
+h3 {
+  @apply text-lg font-semibold;
+}
+
+.table {
+  @apply w-full border-collapse text-sm;
+}
+.table th {
+  @apply bg-brand-soft/60 text-left text-xs font-semibold uppercase tracking-wide text-ink py-2.5 px-3 border-b border-border;
+}
+.table td {
+  @apply py-2.5 px-3 border-b border-border align-top;
+}
+.table tbody tr:hover td {
+  @apply bg-canvas;
+}
+
+.mono {
+  @apply font-mono text-[13px];
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -180,3 +180,15 @@ def test_error_envelope_shape_and_request_id(client, engineer):
     error = response.json()["error"]
     assert set(error) == {"code", "message", "request_id"}
     assert error["request_id"] == "req-abcdef12" == response.headers["X-Request-ID"]
+
+
+def test_single_finding_endpoint_returns_source_normalized_and_decision(client, engineer):
+    run_id = upload(client, engineer, "csv/fixture_seeded_defects.csv").json()["run"]["id"]
+    items = client.get(f"/api/v1/imports/{run_id}/findings", headers=engineer, params={"disposition": "review_required"}).json()["items"]
+    detail = client.get(f"/api/v1/findings/{items[0]['id']}", headers=engineer)
+    assert detail.status_code == 200
+    body = detail.json()
+    assert body["source"]["observation_id"].startswith("OBS-") and body["normalized"]["unit"] in ("g/dL", "g/L", "mg/dL", "mmol/L", "10^9/L", "10*9/L", "/uL", "umol/L")
+    assert body["decision"] is None and body["review_version"] == 0
+    assert client.get("/api/v1/findings/00000000-0000-0000-0000-000000000000", headers=engineer).status_code == 404
+    assert client.get(f"/api/v1/findings/{items[0]['id']}", headers=as_role(client, "analyst")).status_code == 403

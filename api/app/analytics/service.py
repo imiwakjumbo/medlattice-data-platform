@@ -222,7 +222,7 @@ def overview(conn: psycopg.Connection, *, role: str, source: str | None, record_
         f"SELECT r.status::text AS status, r.totals FROM import_run r JOIN source_dataset s ON s.id = r.source_id{where}",
         params,
     ).fetchall()
-    keys = ("raw", "valid", "quarantined", "review_required", "accepted_after_review", "rejected_after_review", "exact_duplicates")
+    keys = ("raw", "valid", "quarantined", "review_required", "accepted_after_review", "rejected_after_review", "exact_duplicates", "unique_rows")
     totals = {k: 0 for k in keys}
     status_counts: dict[str, int] = {}
     for r in rows:

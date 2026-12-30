@@ -112,3 +112,19 @@ def get_findings(
                                  cursor=cursor, sort=sort, order=order)
     return schemas.FindingsPage(items=page.items, next_cursor=page.next_cursor, count=len(page.items),
                                 rule_counts=service.rule_counts(conn, run_id))
+
+
+# Unprefixed router: findings are addressed directly (the decisions route lives in app.review).
+finding_router = APIRouter(tags=["imports"])
+
+
+@finding_router.get("/findings/{finding_id}", response_model=schemas.Finding, summary="One finding with its source row, normalized preview and decision")
+def get_finding(
+    finding_id: str,
+    actor: Actor = Depends(require("findings:read")),
+    conn: psycopg.Connection = Depends(get_conn),
+) -> dict:
+    items = service.list_findings_by_ids(conn, [finding_id])
+    if not items:
+        raise NotFound("Finding not found")
+    return items[0]
