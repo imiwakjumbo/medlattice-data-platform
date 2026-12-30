@@ -1,3 +1,5 @@
+<img src="web/public/brand/medlattice-logo.png" alt="MedLattice™ logo" width="480">
+
 # MedLattice™
 
 **Healthcare Data Quality, Analytics & FHIR Interoperability — a reproducible demonstration using synthetic records.**
