@@ -22,7 +22,7 @@ env:
 
 jobs:
   api:
-    name: API tests (pytest: unit, integration, API, security, performance)
+    name: "API tests (pytest: unit, integration, API, security, performance)"
     runs-on: ubuntu-latest
     services:
       postgres:
