@@ -372,7 +372,8 @@ def main() -> None:
     injection = clean_rows(np.random.default_rng(6006), 4, 2)
     for row in injection:
         row["result_status"] = '=HYPERLINK("http://example.invalid","x")'
-    write_csv(CSV_DIR / "fixture_injection.csv", injection, columns=COLUMNS + ["=1+1"])
+        row["=SUM(1,1)"] = "identifier 4401195149"  # formula-leading header, identifier-like value (DQ-010)
+    write_csv(CSV_DIR / "fixture_injection.csv", injection, columns=COLUMNS + ["=SUM(1,1)"])
     record(CSV_DIR / "fixture_injection.csv", len(injection), seeded_defects=4, purpose="security test input")
 
     for entry in manifest["files"]:
