@@ -67,3 +67,11 @@ No entry implies independent human review; all commits were authored by the impl
 
 - README, architecture, database, API, testing and security documentation; traceability matrix;
   evidence records; completion report; CI with API, web and end-to-end jobs.
+
+### P8 — Publication
+
+- Repository created private under `imiwakjumbo`; `main` pushed with a one-off transport header
+  (token never written to disk).
+- First CI run (`9d3af37`) failed to parse the workflow (unquoted colon in a job name, zero jobs
+  executed); fixed in `f069326` after validating the YAML with a parser.
+- CI run #2 on `f069326`: API, web and end-to-end jobs succeeded on GitHub-hosted runners.
