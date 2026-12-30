@@ -188,6 +188,7 @@ def process_run(conn: psycopg.Connection, run_id: uuid.UUID, actor_id: str, *, t
                                                             "schema_version in the file differs from the declared one"))
                 if not problems:
                     records, patients = parse_json(document)
+                    conn.execute("UPDATE import_run SET patients_registry = %s WHERE id = %s", (Jsonb(patients), run_id))
             if problems:
                 for problem in problems:
                     conn.execute(
@@ -419,3 +420,42 @@ def recompute_dispositions(conn: psycopg.Connection, run_id: uuid.UUID) -> dict:
         totals["exact_duplicates"] += r["dups"]
     totals["unique_rows"] = totals["raw"] - totals["exact_duplicates"]
     return totals
+
+
+# ------------------------------------------------------------------------------- snapshots
+def load_snapshot(conn: psycopg.Connection, snapshot_id: str) -> dict | None:
+    row = conn.execute(
+        """
+        SELECT p.*, u.username AS published_by_username, u.display_name AS published_by_display
+        FROM published_snapshot p JOIN app_user u ON u.id = p.published_by WHERE p.id = %s
+        """,
+        (snapshot_id,),
+    ).fetchone()
+    if row is None:
+        return None
+    return {
+        "id": str(row["id"]),
+        "run_id": str(row["run_id"]),
+        "version": row["version"],
+        "rule_version": row["rule_version"],
+        "output_hash": row["output_hash"],
+        "resource_counts": dict(row["resource_counts"]),
+        "published_at": _iso(row["published_at"]),
+        "published_by": {"username": row["published_by_username"], "display_name": row["published_by_display"]},
+        "links": {"bundle": f"/api/v1/fhir/Bundle?snapshot_id={row['id']}", "run": f"/api/v1/imports/{row['run_id']}"},
+    }
+
+
+def snapshot_for_run(conn: psycopg.Connection, run_id: str) -> dict | None:
+    row = conn.execute("SELECT id FROM published_snapshot WHERE run_id = %s", (run_id,)).fetchone()
+    return load_snapshot(conn, str(row["id"])) if row else None
+
+
+def latest_published_snapshot(conn: psycopg.Connection) -> dict | None:
+    row = conn.execute("SELECT id FROM published_snapshot ORDER BY version DESC LIMIT 1").fetchone()
+    return load_snapshot(conn, str(row["id"])) if row else None
+
+
+def list_snapshots(conn: psycopg.Connection, limit: int = 50) -> list[dict]:
+    rows = conn.execute("SELECT id FROM published_snapshot ORDER BY version DESC LIMIT %s", (limit,)).fetchall()
+    return [load_snapshot(conn, str(r["id"])) for r in rows]

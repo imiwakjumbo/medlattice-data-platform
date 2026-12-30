@@ -36,6 +36,12 @@ incoming ──► valid
 | `warning` | Ambiguous or inconsistent data that requires an authorised human decision. |
 | `info` | Non-blocking observation (for example a naive timestamp normalised to UTC). |
 
+**Resolution semantics for an ambiguous duplicate (DQ-002):** the decision applies to the *later*
+row. `reject` keeps the first occurrence. `accept` means the reviewed row supersedes the earlier
+occurrence: the earlier row is retired as `rejected_after_review` with its own audited decision
+(`review.superseded`), so a published snapshot never contains two observations with the same
+`(synthetic_patient_key, observation_id)` identity.
+
 A record with only `info` findings, or no findings, is `valid`. A review decision applies to the
 whole record and is recorded once (`review_decision.raw_record_id` is unique); this is the optimistic
 concurrency boundary for `POST /findings/{id}/decisions`.

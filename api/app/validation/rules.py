@@ -336,11 +336,22 @@ def dq006_json_reports(records: list[Record], patients: dict[str, dict]) -> list
     observations = {r.observation_id: r for r in records if r.record_type == "observation"}
     reports = [r for r in records if r.record_type == "report"]
     report_ids = {r.fields.get("report_id", "") for r in reports}
+    seen_report_ids: dict[str, int] = {}
     for rep in reports:
         report_id = rep.fields.get("report_id", "")
         if not report_id:
             out.append((rep.row_number, Finding("DQ-006", "error", "report_id", "Report identifier is required")))
             continue
+        if report_id in seen_report_ids:
+            out.append(
+                (
+                    rep.row_number,
+                    Finding("DQ-006", "error", "report_id",
+                            f"Report identifier {report_id} is already used by row {seen_report_ids[report_id]}"),
+                )
+            )
+        else:
+            seen_report_ids[report_id] = rep.row_number
         members = [m for m in rep.fields.get("observation_ids", "").split(",") if m]
         if not members:
             out.append((rep.row_number, Finding("DQ-006", "error", "observation_ids", "Report references no observations")))
