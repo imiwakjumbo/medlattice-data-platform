@@ -189,5 +189,15 @@ def test_lifecycle_is_audited_with_correlation_ids(client, users):
     assert all(e["request_id"] for e in events["items"])
     assert {e["request_id"] for e in events["items"]} >= {"corr-import-0001", "corr-review-0001", "corr-publish-0001"}
     assert all(e["actor"]["username"] == "demo_engineer" for e in events["items"] if e["action"] != "auth.login")
-    # no raw medical payload leaks into audit metadata
-    assert "13.1" not in str(events) and "synthetic_patient_key" not in str(events)
+    # no raw medical payload leaks into audit metadata: metadata keys are limited to an allow-list
+    # (an earlier substring check over the whole response was flaky: timestamps can contain "13.1")
+    import json as _json
+
+    allowed = {"format", "byte_size", "checksum_sha256", "schema_version", "status", "failure_code", "totals",
+               "exact_duplicates", "dataset_blocking_findings", "reason", "finding_id", "rule_id", "row_number",
+               "decision", "review_version", "version", "output_hash", "resource_counts", "superseded_by_row", "client"}
+    used = set().union(*(e["metadata"].keys() for e in events["items"])) if events["items"] else set()
+    assert used <= allowed, used - allowed
+    blob = _json.dumps([e["metadata"] for e in events["items"]])
+    for forbidden in ("synthetic_patient_key", "payload", "normalized", '"value"', "observed_at", "OBS-"):
+        assert forbidden not in blob

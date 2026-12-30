@@ -75,3 +75,5 @@ No entry implies independent human review; all commits were authored by the impl
 - First CI run (`9d3af37`) failed to parse the workflow (unquoted colon in a job name, zero jobs
   executed); fixed in `f069326` after validating the YAML with a parser.
 - CI run #2 on `f069326`: API, web and end-to-end jobs succeeded on GitHub-hosted runners.
+- CI run #3 (`9a396d7`) failed on a flaky assertion in the audit test (substring match against a
+  timestamp); replaced with a metadata key allow-list.

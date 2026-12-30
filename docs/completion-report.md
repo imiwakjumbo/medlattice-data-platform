@@ -88,9 +88,11 @@ Record: `docs/evidence/test-results.md`, `docs/evidence/performance.json`.
 |---|---|---|---|
 | #1 (id 52666182086) | `9d3af37` | **failure** | workflow parse error (unquoted colon in a job name) — zero jobs executed |
 | #2 (id 52666381846) | `f069326` | **success** | API tests 1 m 27 s · Web unit + build 33 s · End-to-end (Playwright) 1 m 44 s |
+| #3 (id 52666806444) | `9a396d7` | **failure** (API job only) | flaky test assertion: a substring check for `"13.1"` over the whole audit response matched a timestamp (`…T02:57:13.126868Z`); replaced by a metadata key allow-list in the following commit |
+| #4 | see delivery message | reported in the delivery message | run on the corrected test |
 
-Run #2 URL: https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666381846
-The CI run on the final documentation commit is reported in the delivery message.
+Run URLs: #2 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666381846 ·
+#3 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666806444
 
 ## 6. Architecture and database documentation
 
@@ -128,7 +130,8 @@ See `README.md` (Docker Compose reference setup and the rootless-PostgreSQL path
 ## 11. Known limitations and outstanding findings
 
 1. **Docker / Compose not executed** (`NOT RUN`) — the build environment had no Docker daemon; the stack is documented but unverified.
-2. **First CI run failed** on a workflow YAML error (fixed in `f069326`); it is recorded here rather than hidden.
+2. **Two CI runs failed and were fixed**: run #1 on a workflow YAML error (`f069326`) and run #3 on a flaky
+   test assertion that matched a timestamp (`"13.1"`), replaced by a metadata allow-list. Both are recorded here rather than hidden.
 3. **Oracle independence is structural, not organisational** — the fixture generator and the rules were written by the same implementer.
 4. **Single implementer, no independent human review.**
 5. **Login throttle is per process**; TLS and secret management are left to the deployment environment.
