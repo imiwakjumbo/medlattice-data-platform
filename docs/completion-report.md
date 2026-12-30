@@ -34,9 +34,11 @@ Work was committed directly on `main` in milestone commits (no force pushes, no 
 | `32f3acd` | P7 — security negatives, boundary validation, performance gate |
 | `9d3af37` | P8 — reproducibility guide, evidence records, documentation |
 | `f069326` | fix(ci) — workflow job name quoting (first push failed to parse; see §5) |
+| `9a396d7` | P8 — technical completion report |
+| `e4c9b29` | test — flaky audit assertion replaced with a metadata allow-list (CI run #4 green) |
 
-Final code/CI commit with a green CI run: **`f06932663d049f7fc01f3a170b025f779f76e2e5`**. This report is committed on top of it as the
-final documentation commit; its SHA is given in the delivery message. No pull requests were opened: the implementer is also the
+Final code commit with a green CI run: **`e4c9b29511da3ad7b8d244cbdd6545349adb5934`** (run #4). The only commit after it updates
+this report's CI table; its SHA is given in the delivery message. No pull requests were opened: the implementer is also the
 author, so no independent review is claimed (ADR-013).
 
 ## 3. Implemented features (all exercised by automated tests)
@@ -89,10 +91,11 @@ Record: `docs/evidence/test-results.md`, `docs/evidence/performance.json`.
 | #1 (id 52666182086) | `9d3af37` | **failure** | workflow parse error (unquoted colon in a job name) — zero jobs executed |
 | #2 (id 52666381846) | `f069326` | **success** | API tests 1 m 27 s · Web unit + build 33 s · End-to-end (Playwright) 1 m 44 s |
 | #3 (id 52666806444) | `9a396d7` | **failure** (API job only) | flaky test assertion: a substring check for `"13.1"` over the whole audit response matched a timestamp (`…T02:57:13.126868Z`); replaced by a metadata key allow-list in the following commit |
-| #4 | see delivery message | reported in the delivery message | run on the corrected test |
+| #4 (id 52667316735) | `e4c9b29` | **success** | API tests · Web unit + build · End-to-end (Playwright) all green on the corrected test |
 
 Run URLs: #2 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666381846 ·
-#3 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666806444
+#3 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52666806444 ·
+#4 https://github.com/imiwakjumbo/medlattice-data-platform/actions/runs/52667316735
 
 ## 6. Architecture and database documentation
 
@@ -177,4 +180,4 @@ The token was pasted into the implementation prompt, so it must be treated as ex
 | All 26 mandatory functional requirements have passing acceptance tests | Manual accessibility review, additional browsers |
 | Oracle: 0 false negatives, 0 false positives on seeded and held-out fixtures | Independent human code review |
 | Performance gate met (11.6 s mean for 10 000 rows on the documented VM) | Behaviour under production load / TLS / multi-process deployment |
-| Repository private, CI green on `f069326`, no secrets or real data committed | Public release (not authorised) |
+| Repository private, CI green on `e4c9b29` (run #4), no secrets or real data committed | Public release (not authorised) |
