@@ -98,3 +98,59 @@ def client(clean_db):
 def conn(clean_db):
     with db.connection() as connection:
         yield connection
+
+
+# ---------------------------------------------------------------------------- demo identities
+import uuid as _uuid
+
+from app.auth.passwords import hash_password as _hash
+
+DEMO_ACCOUNTS = {
+    "data_engineer": ("demo_engineer", "Engine-Pass-123456"),
+    "analyst": ("demo_analyst", "Analyst-Pass-123456"),
+    "reviewer_admin": ("demo_reviewer", "Reviewer-Pass-123456"),
+}
+
+
+@pytest.fixture
+def users(clean_db):
+    """Insert the three demo identities with known test passwords."""
+    ids = {}
+    with db.connection() as conn:
+        for role, (username, password) in DEMO_ACCOUNTS.items():
+            uid = _uuid.uuid4()
+            conn.execute(
+                "INSERT INTO app_user (id, username, password_hash, role, display_name) VALUES (%s, %s, %s, %s, %s)",
+                (uid, username, _hash(password), role, f"Demo {role}"),
+            )
+            ids[role] = str(uid)
+    return ids
+
+
+def login(client, role: str) -> str:
+    username, password = DEMO_ACCOUNTS[role]
+    response = client.post("/api/v1/auth/login", json={"username": username, "password": password})
+    assert response.status_code == 200, response.text
+    return response.json()["token"]
+
+
+def as_role(client, role: str) -> dict:
+    return {"Authorization": f"Bearer {login(client, role)}"}
+
+
+FIXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "fixtures")
+
+
+def fixture_bytes(name: str) -> bytes:
+    with open(os.path.join(FIXTURES, name), "rb") as handle:
+        return handle.read()
+
+
+def upload(client, headers, name: str, schema_version: str = "medlattice-lab/1.0", filename: str | None = None,
+           label: str | None = None):
+    return client.post(
+        "/api/v1/imports",
+        headers=headers,
+        files={"file": (filename or os.path.basename(name), fixture_bytes(name), "text/csv")},
+        data={"schema_version": schema_version, **({"label": label} if label else {})},
+    )

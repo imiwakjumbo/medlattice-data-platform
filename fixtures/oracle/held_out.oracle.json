@@ -21,7 +21,7 @@
       "row": 8,
       "rule": "DQ-007",
       "severity": "error",
-      "field": "__row__"
+      "field": "record"
     },
     {
       "row": 10,

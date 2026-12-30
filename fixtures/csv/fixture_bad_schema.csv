@@ -1,2 +1,2 @@
-synthetic_patient_key,observation_id,test_code,value,unit,observed_at,recorded_at,test_code
-SYN-P001,OBS-1,HGB,13.1,g/dL,2026-01-05T08:00:00Z,2026-01-05T09:00:00Z,HGB
+synthetic_patient_key,observation_id,test_code,value,unit,observed_at,test_code
+SYN-P001,OBS-1,HGB,13.1,g/dL,2026-01-05T08:00:00Z,HGB

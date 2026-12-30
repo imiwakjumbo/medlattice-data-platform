@@ -179,11 +179,13 @@ def build_seeded(seed: int, plan: list[dict]) -> tuple[list[dict], list[dict]]:
             row["synthetic_patient_key"] = spec["value"]
             expect("DQ-010", "error", "synthetic_patient_key")
         elif kind == "naive_timestamp":
+            # only observed_at loses its offset; recorded_at stays an offset-aware value after it
             row["observed_at"] = spec["value"]
+            row["recorded_at"] = iso(datetime.fromisoformat(spec["value"]) + timedelta(hours=1))
             expect("DQ-003", "info", "observed_at")
         elif kind == "exact_duplicate":
             row = dict(rows[marks[spec["of_mark"]]])
-            expect("DQ-007", "error", "__row__")
+            expect("DQ-007", "error", "record")
         elif kind == "ambiguous_duplicate":
             row = dict(rows[marks[spec["of_mark"]]])
             row["value"] = spec["value"]
@@ -358,8 +360,8 @@ def main() -> None:
 
     # 6. Schema-failure fixtures (FR-03): missing required columns + duplicate header
     (CSV_DIR / "fixture_bad_schema.csv").write_text(
-        "synthetic_patient_key,observation_id,test_code,value,unit,observed_at,recorded_at,test_code\n"
-        "SYN-P001,OBS-1,HGB,13.1,g/dL,2026-01-05T08:00:00Z,2026-01-05T09:00:00Z,HGB\n",
+        "synthetic_patient_key,observation_id,test_code,value,unit,observed_at,test_code\n"
+        "SYN-P001,OBS-1,HGB,13.1,g/dL,2026-01-05T08:00:00Z,HGB\n",
         encoding="utf-8",
     )
     record(CSV_DIR / "fixture_bad_schema.csv", 1, seeded_defects=0, purpose="preflight failure")
