@@ -1,0 +1,33 @@
+{
+  "test": "PERF-10K",
+  "fixture": "csv/fixture_large.csv",
+  "rows_per_run": 10000,
+  "repeats": 3,
+  "gate_seconds": 60.0,
+  "durations_seconds": [
+    11.193,
+    11.741,
+    11.857
+  ],
+  "mean_seconds": 11.597,
+  "max_seconds": 11.857,
+  "min_seconds": 11.193,
+  "median_seconds": 11.741,
+  "p95_seconds": 11.857,
+  "rows_per_second_mean": 862.3,
+  "database_bytes_after": 44766899,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.16.2.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor_count": 2,
+    "database": "PostgreSQL 17 (rootless local cluster, ADR-012)",
+    "note": "Sandbox VM; figures are indicative for this environment only."
+  },
+  "passed": true,
+  "run_ids": [
+    "218a32b1-d3df-4511-9a99-d71e533524c5",
+    "a4169f6b-129a-4139-8100-9fbf4fcca20b",
+    "512dbf67-47b7-4a0c-a303-3fc58f216a59"
+  ]
+}

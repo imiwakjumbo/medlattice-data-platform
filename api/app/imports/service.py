@@ -19,6 +19,7 @@ from app import db
 from app.audit import service as audit
 from app.auth.sessions import Actor
 from app.common.canonical import sha256_bytes, sha256_hex
+from app.common.ids import as_uuid
 from app.common.pagination import Page, encode_cursor, paginate
 from app.config import get_settings
 from app.errors import AppError, InvalidStateTransition, NotFound
@@ -76,11 +77,15 @@ def run_to_dict(row) -> dict:
 
 
 def load_run(conn: psycopg.Connection, run_id: str) -> dict | None:
+    if as_uuid(run_id) is None:
+        return None
     row = conn.execute(RUN_SELECT + " WHERE r.id = %s", (run_id,)).fetchone()
     return run_to_dict(row) if row else None
 
 
 def load_run_row(conn: psycopg.Connection, run_id: str, for_update: bool = False) -> dict | None:
+    if as_uuid(run_id) is None:
+        return None
     sql = RUN_SELECT + " WHERE r.id = %s" + (" FOR UPDATE OF r" if for_update else "")
     return conn.execute(sql, (run_id,)).fetchone()
 
@@ -310,6 +315,8 @@ def list_findings(conn: psycopg.Connection, run_id: str | None, *, rule_id: str 
                   limit: int, cursor: str | None, sort: str = "row_number", order: str = "asc") -> Page:
     clauses, params = [], []
     if run_id:
+        if as_uuid(run_id) is None:
+            return Page([], None)
         clauses.append("f.run_id = %s")
         params.append(run_id)
     if rule_id:
@@ -424,6 +431,8 @@ def recompute_dispositions(conn: psycopg.Connection, run_id: uuid.UUID) -> dict:
 
 # ------------------------------------------------------------------------------- snapshots
 def load_snapshot(conn: psycopg.Connection, snapshot_id: str) -> dict | None:
+    if as_uuid(snapshot_id) is None:
+        return None
     row = conn.execute(
         """
         SELECT p.*, u.username AS published_by_username, u.display_name AS published_by_display
@@ -462,6 +471,9 @@ def list_snapshots(conn: psycopg.Connection, limit: int = 50) -> list[dict]:
 
 
 def list_findings_by_ids(conn: psycopg.Connection, ids: list[str]) -> list[dict]:
+    valid_ids = [str(as_uuid(i)) for i in ids if as_uuid(i) is not None]
+    if not valid_ids:
+        return []
     rows = conn.execute(
         """
         SELECT f.*, rr.row_number, rr.record_type, rr.disposition, rr.review_version, rr.payload, rr.normalized,
@@ -471,6 +483,6 @@ def list_findings_by_ids(conn: psycopg.Connection, ids: list[str]) -> list[dict]
         FROM validation_finding f LEFT JOIN raw_record rr ON rr.id = f.raw_record_id
         WHERE f.id = ANY(%s)
         """,
-        (ids,),
+        (valid_ids,),
     ).fetchall()
     return [_finding_dict(r) for r in rows]

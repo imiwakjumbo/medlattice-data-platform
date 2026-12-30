@@ -13,6 +13,7 @@ from app import db
 from app.audit import service as audit
 from app.auth.sessions import Actor
 from app.common.canonical import canonical_json, sha256_hex
+from app.common.ids import as_uuid
 from app.errors import AppError, InvalidStateTransition, NotFound
 from app.fhir import mapper
 from app.fhir.validator import validate_bundle
@@ -42,6 +43,8 @@ def decide(conn: psycopg.Connection, actor: Actor, finding_id: str, *, decision:
     if decision not in ("accept", "reject"):
         raise AppError("VALIDATION_ERROR", "decision must be accept or reject",
                        details=[{"field": "decision", "rule": "enum"}])
+    if as_uuid(finding_id) is None:
+        raise NotFound("Finding not found")
     with conn.transaction():
         row = conn.execute(
             """

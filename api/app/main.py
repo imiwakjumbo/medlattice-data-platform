@@ -90,10 +90,10 @@ def create_app() -> FastAPI:
     async def request_id_middleware(request: Request, call_next):
         request_id = new_request_id(request.headers.get(REQUEST_ID_HEADER))
         bind_request_id(request_id)
-        try:
-            response = await call_next(request)
-        finally:
-            bind_request_id("")
+        response = await call_next(request)
+        # Cleared only on the success path: on an unhandled exception the outermost error
+        # handler still needs the ID for the sanitized envelope.
+        bind_request_id("")
         response.headers[REQUEST_ID_HEADER] = request_id
         return response
 

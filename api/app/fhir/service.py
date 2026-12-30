@@ -2,21 +2,26 @@
 from __future__ import annotations
 
 import json
+import re
 import uuid
 
 import psycopg
 
 from app.common.canonical import canonical_json, sha256_hex
+from app.common.ids import as_uuid
 from app.common.pagination import Page, encode_cursor
 from app.errors import NotFound
 from app.imports import service as imports
 from app.review.service import _without_meta
 
 RESOURCE_TYPES = ("Patient", "Observation", "DiagnosticReport")
+RESOURCE_ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9\-\.]{0,63}$")
 
 
 def _resource_row(conn: psycopg.Connection, resource_type: str, resource_id: str, snapshot_id: str | None) -> dict | None:
-    if resource_type not in RESOURCE_TYPES:
+    if resource_type not in RESOURCE_TYPES or not RESOURCE_ID_RE.match(resource_id):
+        return None
+    if snapshot_id and as_uuid(snapshot_id) is None:
         return None
     if snapshot_id:
         row = conn.execute(
@@ -60,6 +65,8 @@ def read_resource(conn: psycopg.Connection, resource_type: str, resource_id: str
 def list_resources(conn: psycopg.Connection, snapshot_id: str | None, resource_type: str | None,
                    limit: int, cursor: str | None) -> Page:
     clauses, params = [], []
+    if snapshot_id and as_uuid(snapshot_id) is None:
+        return Page([], None)
     if snapshot_id:
         clauses.append("f.snapshot_id = %s")
         params.append(snapshot_id)
@@ -108,6 +115,8 @@ def bundle(conn: psycopg.Connection, snapshot_id: str, resource_type: str | None
     snapshot = imports.load_snapshot(conn, snapshot_id)
     if snapshot is None:
         raise NotFound("Snapshot not found")
+    if resource_type and resource_type not in RESOURCE_TYPES:
+        raise NotFound("Unsupported resource type")
     clauses, params = ["f.snapshot_id = %s"], [snapshot_id]
     if resource_type:
         clauses.append("f.resource_type = %s")
